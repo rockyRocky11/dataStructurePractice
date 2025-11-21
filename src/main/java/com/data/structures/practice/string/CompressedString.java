@@ -13,6 +13,24 @@ public class CompressedString {
         System.out.println(compressedString(s));
 
     }
+
+    public String compressedStringOptimized(String word) {
+        StringBuilder res = new StringBuilder();
+        int n= word.length();
+        int i=0;
+        char[] in= word.toCharArray();
+        while(i<n){
+            char ch = in[i];
+            int count=0;
+            while(count<9 && i<n && ch==in[i]){
+                count++;
+                i++;
+            }
+            res.append((char)(48+count));//48 is 0 in ASCII
+            res.append(ch);
+        }
+        return res.toString();
+    }
     public static String compressedString(String word) {
         StringBuilder response = new StringBuilder();
         int count =1;

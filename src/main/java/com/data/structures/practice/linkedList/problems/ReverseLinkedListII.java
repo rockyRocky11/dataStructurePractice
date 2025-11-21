@@ -38,7 +38,7 @@ public class ReverseLinkedListII {
         }
 
         ListNode reverse = null;
-        ListNode tail = head;
+        ListNode tail = head;//This is to keep track of the head, at the end head will have the left over elements
         while (count<=right){
             ListNode temp = head;
             head = head.next;
@@ -47,7 +47,7 @@ public class ReverseLinkedListII {
             count++;
         }
         newfront.next = reverse;
-        tail.next=head;
+        tail.next=head;//Whatever left in head will go to tail, How tail is linked to the end result???? The temp we are using for reverse is actually head, so basically tail keeps track of the last node of the reverse.
         return front.next;
 
     }

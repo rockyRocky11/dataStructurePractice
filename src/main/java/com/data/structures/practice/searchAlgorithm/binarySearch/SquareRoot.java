@@ -8,6 +8,22 @@ System.out.println(mySqrt1(2147483647));
 System.out.println(mySqrt(2147483647));
     }
 
+//(O(log x), robust)
+    class SolutionSquareRoot {
+        public int mySqrt(int x) {
+            if (x < 2) return x;
+            int lo = 1, hi = x / 2, ans = 1; // sqrt(x) <= x/2 for x>=2
+            while (lo <= hi) {
+                int mid = lo + (hi - lo) / 2;
+                long sq = (long) mid * mid;
+                if (sq == x) return mid;
+                if (sq < x) { ans = mid; lo = mid + 1; }
+                else hi = mid - 1;
+            }
+            return ans;
+        }
+    }
+
     public static int mySqrt3(int x) {
         if(x==0 || x==1){
             return x;

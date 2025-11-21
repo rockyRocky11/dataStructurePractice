@@ -35,7 +35,7 @@ public class SkipList {
         Node curr = head;
         for (int i = level; i >= 0; i--) {// going down to all levels, because at zero level we have all nodes
             while (curr.forward[i] != null && curr.forward[i].val < target) {// going right until target value is greater than the node value
-                curr = curr.forward[i];
+                curr = curr.forward[i];//Because of this line i dont have to restart in Oth index in all levels
             }
         }
         curr = curr.forward[0];
@@ -51,6 +51,7 @@ public class SkipList {
                 curr = curr.forward[i];
             }
             update[i] = curr;//appending the tail rest of the portion from 9the insert position
+            //because of this line whatever added to update at each index is added back to head
         }
         curr = curr.forward[0];
 
@@ -64,8 +65,8 @@ public class SkipList {
             }
             Node newNode = new Node(num, lvl);// Make sure to pass the newLvl
             for (int i = 0; i <= lvl; i++) {// Make sure to run loop in the newLvl
-                newNode.forward[i] = update[i].forward[i];
-                update[i].forward[i] = newNode;
+                newNode.forward[i] = update[i].forward[i]; //All the element that comes after the new element is added here
+                update[i].forward[i] = newNode; // Here the new element is added to its correct place in the head
             }
         }
     }
@@ -78,7 +79,7 @@ public class SkipList {
             while (curr.forward[i] != null && curr.forward[i].val < num) {
                 curr = curr.forward[i];
             }
-            update[i] = curr;
+            update[i] = curr;//This next is potentially the value we are looking at each level
         }
         curr = curr.forward[0];
         if (curr != null && curr.val == num) {

@@ -42,7 +42,7 @@ public class CommonAncestor {
 
     public static TreeNodeImpl lowestCommonAncestorInOrderRecursion(TreeNodeImpl root, TreeNodeImpl p, TreeNodeImpl q) {
 
-        if(root == null){
+        if (root == null) {
             return root;
         }
         if(root.val == p.val){
