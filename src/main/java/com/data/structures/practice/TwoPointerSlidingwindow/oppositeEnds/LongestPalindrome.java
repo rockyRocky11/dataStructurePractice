@@ -3,6 +3,7 @@ package com.data.structures.practice.TwoPointerSlidingwindow.oppositeEnds;
 public class LongestPalindrome {
 }
 class SolutionLongestPalindrome {
+    //Time O(2N^2)
     public String longestPalindrome(String s) {
         String res = "";
         int n = s.length();

@@ -25,7 +25,6 @@ class SolutionMonotincIncreasingTsack {
             }
             stack.push(i);
         }
-
         return ans;
     }
 
