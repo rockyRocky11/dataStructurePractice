@@ -1,5 +1,8 @@
 package com.data.structures.practice.graph.matrix;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class NumberOfProvinces {
 
 
@@ -32,3 +35,72 @@ public class NumberOfProvinces {
 
     }
 }
+
+class SolutionBest {
+    public int findCircleNum(int[][] isConnected) {
+        int n = isConnected.length;
+        boolean[] visited = new boolean[n];
+        int provinces = 0;
+
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                dfs(i, isConnected, visited);
+                provinces++;
+            }
+        }
+        return provinces;
+    }
+
+    private void dfs(int i, int[][] isConnected, boolean[] visited) {
+        visited[i] = true;
+        for (int j = 0; j < isConnected.length; j++) {
+            if (isConnected[i][j] == 1 && !visited[j]) {
+                dfs(j, isConnected, visited);
+            }
+        }
+    }
+}
+
+
+class Solution {
+    public int findCircleNum(int[][] isConnected) {
+        int n = isConnected.length;
+
+        // Build adjacency list
+        List<List<Integer>> graph = new ArrayList<>();
+        for (int i = 0; i < n; i++) {
+            graph.add(new ArrayList<>());
+        }
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+                if (isConnected[i][j] == 1 && i != j) {
+                    graph.get(i).add(j);
+                }
+            }
+        }
+
+        boolean[] visited = new boolean[n];
+        int provinces = 0;
+
+        // Count connected components
+        for (int i = 0; i < n; i++) {
+            if (!visited[i]) {
+                dfs(i, graph, visited);
+                provinces++;
+            }
+        }
+
+        return provinces;
+    }
+
+    private void dfs(int node, List<List<Integer>> graph, boolean[] visited) {
+        visited[node] = true;
+        for (int nei : graph.get(node)) {
+            if (!visited[nei]) {
+                dfs(nei, graph, visited);
+            }
+        }
+    }
+}
+

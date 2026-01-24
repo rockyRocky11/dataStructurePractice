@@ -24,4 +24,20 @@ public class StringReverse {
         }
 
     }
+
+    //Be careful on using () also cast it with char
+    public void reverseStringUsingXor(char[] s) {
+        int start = 0;
+        int end = s.length - 1;
+
+        while (start < end) {
+
+            //char temp =s[start];
+            s[start] = (char) (s[start] ^ s[end]);
+            s[end] = (char) (s[start] ^ s[end]);
+            s[start] = (char) (s[start] ^ s[end]);
+            start++;
+            end--;
+        }
+    }
 }

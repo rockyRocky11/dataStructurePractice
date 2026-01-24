@@ -17,6 +17,7 @@ public class ReverseLinkedListKGroups {
 //        listNodeCode.addToFront(1);
         listNodeCode.PrintLinkedList();
         ListNode current = reverseList(listNodeCode.getHead(), 3);
+        ListNode current1 = reverseKGroup(listNodeCode.getHead(), 3);
         System.out.print("HEAD -> ");
         while (current != null){
             System.out.print(current.val);
@@ -24,6 +25,33 @@ public class ReverseLinkedListKGroups {
             current = current.next;
         }
         System.out.println("null");
+    }
+
+    public static ListNode reverseKGroup(ListNode head, int k) {
+        ListNode curr = head;
+        int count = 0;
+        while (curr != null && count < k) {
+            count++;
+            curr = curr.next;
+        }
+        if (count < k)
+            return head;
+
+        curr = head;
+        ListNode prev = null, next = null;
+        for (int i = 0; i < k; i++) {
+            next = curr.next;//saving next
+            curr.next = prev;//reverse the link
+            prev = curr;//move the prev
+            curr = next;//at the end this curr is passed to next recurrsion
+        }
+        //System.out.println(curr.val);
+
+        //head.next overwritten by the result of recurrsion
+        head.next = reverseKGroup(curr, k);
+
+        return prev;
+
     }
 
     /*⚡ Complexity

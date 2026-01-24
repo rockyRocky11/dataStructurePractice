@@ -32,7 +32,7 @@ public class KthLargest {
 
     //O(n log k)	O(k)
     public int findKthLargestStoreOnlyK(int[] nums, int k) {
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        PriorityQueue<Integer> pq = new PriorityQueue<>(); // min heap
         for (int n : nums) {
             pq.add(n);
             if (pq.size() > k) {

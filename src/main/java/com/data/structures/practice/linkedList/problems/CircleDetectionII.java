@@ -25,7 +25,9 @@ public class CircleDetectionII {
             if(slow == fast)break;
         }
         if(fast ==null || fast.next ==null)return null;
+
         fast = head;
+        //fast and slow will now have similar steps to reach the intersection point
         while(fast!=slow){
             slow=slow.next;
             fast=fast.next;

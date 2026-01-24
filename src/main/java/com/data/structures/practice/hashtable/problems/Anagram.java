@@ -1,27 +1,17 @@
 package com.data.structures.practice.hashtable.problems;
 
 import java.util.HashMap;
+import java.util.Map;
 
 public class Anagram {
     public boolean isAnagram(String s, String t) {
-        int sLen=s.length();
-        int tLen =t.length();
-        if(sLen != tLen){
-            return false;
+        Map<Character,Integer> freq = new HashMap<>();
+        for (char ch : s.toCharArray()) freq.merge(ch, 1, Integer::sum);
+        for (char ch : t.toCharArray()) {
+            freq.merge(ch, -1, Integer::sum);
+            if (freq.get(ch) == 0) freq.remove(ch);
         }
-        HashMap<Character, Integer> countingMap1 = new HashMap<>();
-
-        int conter1 = 0;
-        for (char array : s.toCharArray()) {
-            countingMap1.put(array, countingMap1.getOrDefault(array, 0) + 1);
-        }
-        for(char array :t.toCharArray()){
-            if(!countingMap1.containsKey(array) || countingMap1.get(array) <= 0)return false;
-            countingMap1.put(array, countingMap1.get(array)-1);
-            sLen--;
-        }
-        if(sLen>0)return false;
-        return true;
+        return freq.isEmpty();
 
     }
 
